@@ -533,7 +533,7 @@ const SITE = {
       teaser: "Moved from Saudi Arabia to Egypt in seventh grade, and learned first-hand how much a school decides whether you feel lost or at home.",
       tags: ["Belonging", "Hidden curriculum", "Moving between cultures"],
       quote: "Education is the one thing that moves with you. Every new place I’ve lived, it was what helped me belong.",
-      bio: ["My name is ahmed el sawy, i was born and raised in riyadh, saudi arabia. Then i moved to egypt when i was 12 years old and have been living here ever since. I really enjoy playing football and i also have a pet dog"],
+      bio: ["My name is Ahmed El Sawy. I was born and raised in Riyadh, Saudi Arabia, then moved to Egypt when I was 12 years old and have been living here ever since. I really enjoy playing football, and I also have a pet dog."],
       enjoy: "I enjoy the moment when something finally clicks, for me or for someone I’m helping. My favorite classes are the ones where people feel safe asking “basic” questions, because that’s usually where the real learning happens. Having lived in two countries, I also value how a good class can bring people from different backgrounds together to share ideas.",
       learned: [
         { title: "School is never neutral", text: "It carries the values and culture of the society around it, and students whose home culture matches the school’s often have an advantage before they even start." },
@@ -551,7 +551,7 @@ const SITE = {
       teaser: "An engineer building Zakerly, an AI-powered study app, and asking how technology can support learning without replacing the people in the room.",
       tags: ["AI in education", "EdTech", "Building things"],
       quote: "Build things, test them, repeat.",
-      bio: ["I am seif hefny, hopefully an electronics and communications student here at auc. I am really passionate about technology I loved discovering and learning about it so much. That's why i want to pursue electronics as my professional career just like my dad"],
+      bio: ["I am Seif Hefny, hopefully an Electronics and Communications student here at AUC. I am really passionate about technology; I loved discovering and learning about it so much. That's why I want to pursue electronics as my professional career, just like my dad."],
       enjoy: "I enjoy the build-test-repeat side of learning: trying something, watching it break, and figuring out why. The best moments are when a tool or a good explanation makes something click for someone. That's what I want Zakerly to do, and it's why I like turning our class work into something people can actually explore, like this website.",
       learned: [
         { title: "Technology helps, but it isn't the whole answer", text: "In our survey, 94% said technology helps them understand coursework, yet 67% said their devices distract them and 81% still want in-person classes. As someone building an AI study app, that taught me to design tools that support teachers and classrooms, not replace them." },
@@ -577,7 +577,7 @@ const SITE = {
       teaser: "A future entrepreneur who believes education should build character, critical thinking and confidence, not memorization.",
       tags: ["Entrepreneurship", "Student empowerment", "Beyond memorization"],
       quote: "Empowering students is not just a teaching strategy, it is the factor that transforms classrooms from boring one-way teaching to two-way vibrant conversations.",
-      bio: ["I’m Omar Abdelhamid, a business and entrepreneurship student at AUC. Im really interested in exploring new experiences especially through travel and getting to know different cultures, and I’m keen on visiting as many countries as possible in the future."],
+      bio: ["I’m Omar Abdelhamid, a Business and Entrepreneurship student at AUC. I’m really interested in exploring new experiences, especially through travel and getting to know different cultures, and I’m keen on visiting as many countries as possible in the future."],
       enjoy: "Education goes beyond mastering the syllabus or achieving desired grades; it is about building character, thinking critically, and adapting to real-world challenges. The classes I value most are the ones that turn one-way teaching into a two-way conversation, where students are challenged as scholars and feel that they are genuinely learning something new and useful.",
       learned: [
         { title: "Education is more than memorizing", text: "Education is the absorption of knowledge, skills and values, and it can come from everyday life, such as hobbies (Murray, 2023). The best education builds a person with a strong identity and independence, not just memorized information." },
@@ -648,6 +648,10 @@ const SITE = {
       desc: "How Cushman's Fires in the Bathroom and Delpit's “Multiplication is for white people” changed how he sees the teacher–student relationship: students need to feel heard and respected, and also to be challenged.",
       reflection: "", image: "papers/omar-mamdouh-reflection/1.jpg", embed: "", link: "papers/omar-mamdouh-reflection.pdf",
       slides: ["papers/omar-mamdouh-reflection/1.jpg", "papers/omar-mamdouh-reflection/2.jpg", "papers/omar-mamdouh-reflection/3.jpg"], notes: [] }
+    ,{ title: "STCK 1021: The Psychology of the Stock Market", type: "Syllabus", by: ["group"], course: "Rethinking Education", date: "",
+      desc: "A full course syllabus we designed and would co-teach: why investors panic, chase hype and make irrational decisions, taught through real market events from Tulip mania to GameStop, using case-based learning and Kolb’s experiential learning cycle.",
+      reflection: "", image: "papers/stck-1021-syllabus/1.jpg", embed: "", link: "papers/stck-1021-syllabus.pdf",
+      slides: ["papers/stck-1021-syllabus/1.jpg", "papers/stck-1021-syllabus/2.jpg", "papers/stck-1021-syllabus/3.jpg", "papers/stck-1021-syllabus/4.jpg", "papers/stck-1021-syllabus/5.jpg", "papers/stck-1021-syllabus/6.jpg", "papers/stck-1021-syllabus/7.jpg", "papers/stck-1021-syllabus/8.jpg", "papers/stck-1021-syllabus/9.jpg"], notes: [] }
     /* Individual work goes here, e.g.
     ,{ title: "Field Observation", type: "Presentation", by: ["m2"], course: "Rethinking Education", date: "Oct 2026",
       desc: "...", reflection: "...", image: "", embed: "", link: "", slides: [], notes: [] } */
@@ -687,6 +691,7 @@ const TYPE = {
   Timeline: { ico: '🗓️', g: 'linear-gradient(135deg,#ffbe5c,#ff6f91)' },
   Paper: { ico: '📝', g: 'linear-gradient(135deg,#5ab0ff,#3ee6c8)' },
   Podcast: { ico: '🎙️', g: 'linear-gradient(135deg,#ff6f91,#ffbe5c)' },
+  Syllabus: { ico: '📘', g: 'linear-gradient(135deg,#3ee6c8,#5ab0ff)' },
   Project: { ico: '✨', g: 'linear-gradient(135deg,#8b6cff,#3ee6c8)' }
 };
 const typeOf = t => TYPE[t] || TYPE.Project;
@@ -1229,7 +1234,7 @@ function openLB(i) {
 }
 function slideViewer(w) {
   return `<div class="sv" tabindex="0">
-    <div class="lb-media sv-stage ${w.type === 'Paper' ? 'doc' : ''}">
+    <div class="lb-media sv-stage ${w.type === 'Paper' || w.type === 'Syllabus' ? 'doc' : ''}">
       <div class="sv-track">${w.slides.map((src, k) => `<div class="sv-slide"><img src="${esc(src)}" alt="${esc(w.title)}, slide ${k + 1}" draggable="false"></div>`).join('')}</div>
       <button class="sv-btn prev" aria-label="Previous slide">‹</button>
       <button class="sv-btn next" aria-label="Next slide">›</button>
